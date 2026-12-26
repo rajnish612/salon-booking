@@ -3,8 +3,7 @@ package com.server.user.service.controller;
 import com.server.user.service.payload.ApiResponse;
 import com.server.user.service.payload.request.CreateUserRequestDTO;
 import com.server.user.service.payload.request.UpdateUserRequestDTO;
-import com.server.user.service.payload.response.UserResponse;
-import com.server.user.service.service.UserService;
+import com.server.user.service.payload.response.UserDTO;
 import com.server.user.service.service.impl.UserServiceImpl;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,10 +19,10 @@ public class UserController {
     private final UserServiceImpl userService;
 
     @PostMapping
-    public ResponseEntity<ApiResponse<UserResponse>> createUser(
+    public ResponseEntity<ApiResponse<UserDTO>> createUser(
             @Valid @RequestBody CreateUserRequestDTO dto) {
 
-        ApiResponse<UserResponse> response = userService.createUser(dto);
+        ApiResponse<UserDTO> response = userService.createUser(dto);
 
         return ResponseEntity
                 .status(response.getStatus())
@@ -31,9 +30,9 @@ public class UserController {
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<UserResponse>>> getUsers() {
+    public ResponseEntity<ApiResponse<List<UserDTO>>> getUsers() {
 
-        ApiResponse<List<UserResponse>> response = userService.getUsers();
+        ApiResponse<List<UserDTO>> response = userService.getUsers();
 
         return ResponseEntity
                 .status(response.getStatus())
@@ -41,21 +40,21 @@ public class UserController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<UserResponse>> getUserById(
+    public ResponseEntity<ApiResponse<UserDTO>> getUserById(
             @PathVariable Long id) {
 
-        ApiResponse<UserResponse> response = userService.getUserById(id);
+        ApiResponse<UserDTO> response = userService.getUserById(id);
 
         return ResponseEntity
                 .status(response.getStatus())
                 .body(response);
     }
 
-    @PutMapping
-    public ResponseEntity<ApiResponse<UserResponse>> updateUser(
-            @Valid @RequestBody UpdateUserRequestDTO dto) {
+    @PutMapping("/{userId}")
+    public ResponseEntity<ApiResponse<UserDTO>> updateUser(
+            @Valid @RequestBody UpdateUserRequestDTO dto, @PathVariable Long userId) {
 
-        ApiResponse<UserResponse> response = userService.updateUser(dto);
+        ApiResponse<UserDTO> response = userService.updateUser(dto,userId);
 
         return ResponseEntity
                 .status(response.getStatus())

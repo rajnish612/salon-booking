@@ -16,26 +16,24 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class UpdateSalonRequestDTO {
-    @NotNull(message = "Saloon ID is required")
-    private  Long id;
+
     @NotBlank(message = "Saloon name is required")
     private String name;
 
     private List<String> images;
 
-    @NotBlank(message = "Phone number is required")
-    @Pattern(regexp = "^[0-9]{10}$", message = "Phone number must contain exactly 10 digits")
-    private String phone;
-
-    @NotBlank(message = "Email is required")
-    @Email(message = "Please provide a valid email address")
-    private String email;
+//    @NotBlank(message = "Phone number is required")
+//    @Pattern(regexp = "^[0-9]{10}$", message = "Phone number must contain exactly 10 digits")
+//    private String phone;
+//
+//    @NotBlank(message = "Email is required")
+//    @Email(message = "Please provide a valid email address")
+//    private String email;
     @NotBlank(message = "Address is required")
     private  String address;
     @NotBlank(message = "City is required")
     private  String city;
-    @NotNull(message = "Owner ID is required")
-    private Long ownerId;
+
 
     @NotNull(message = "Opening time is required")
     private LocalTime openTime;

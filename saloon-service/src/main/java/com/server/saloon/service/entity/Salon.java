@@ -10,7 +10,7 @@ import java.time.LocalTime;
 import java.util.List;
 
 @Entity
-@Table(name = "saloons")
+@Table(name = "salons")
 @Getter
 @Setter
 @Builder
@@ -29,7 +29,7 @@ public class Salon {
     private List<String> images;
     @Column(nullable = false)
     private String phone;
-    @Column(nullable = false)
+    @Column(nullable = false,unique = true)
     private String email;
     @Column(nullable = false)
     private String address;

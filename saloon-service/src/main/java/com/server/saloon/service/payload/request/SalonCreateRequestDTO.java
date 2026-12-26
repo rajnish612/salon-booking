@@ -31,8 +31,7 @@ public class SalonCreateRequestDTO {
     private  String address;
     @NotBlank(message = "City is required")
     private  String city;
-    @NotNull(message = "Owner ID is required")
-    private Long ownerId;
+
 
     @NotNull(message = "Opening time is required")
     private LocalTime openTime;

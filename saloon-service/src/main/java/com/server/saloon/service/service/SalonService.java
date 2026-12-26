@@ -3,21 +3,21 @@ package com.server.saloon.service.service;
 import com.server.saloon.service.payload.ApiResponse;
 import com.server.saloon.service.payload.request.SalonCreateRequestDTO;
 import com.server.saloon.service.payload.request.UpdateSalonRequestDTO;
-import com.server.saloon.service.payload.response.SalonResponse;
+import com.server.saloon.service.payload.response.SalonDTO;
 
 import java.util.List;
 
 public interface SalonService {
-    ApiResponse<SalonResponse> createSalon(SalonCreateRequestDTO dto, Long ownerId);
+    ApiResponse<SalonDTO> createSalon(SalonCreateRequestDTO dto, Long ownerId);
 
-    ApiResponse<SalonResponse> updateSalon(UpdateSalonRequestDTO dto);
+    ApiResponse<SalonDTO> updateSalon(UpdateSalonRequestDTO dto,Long salonId);
 
-    ApiResponse<List<SalonResponse>> getAllSalons();
+    ApiResponse<List<SalonDTO>> getAllSalons();
 
 
-    ApiResponse<SalonResponse> findById(Long id);
+    ApiResponse<SalonDTO> findById(Long id);
 
-    ApiResponse<SalonResponse> getSalonByOwnerId(Long ownerId);
+    ApiResponse<SalonDTO> getSalonByOwnerId(Long ownerId);
 
-    ApiResponse<List<SalonResponse>> searchSalonByCity(String city);
+    ApiResponse<List<SalonDTO>> searchSalonByCity(String city);
 }
