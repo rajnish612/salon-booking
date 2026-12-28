@@ -18,6 +18,9 @@ public class PaymentOrder {
     private Long id;
     @Column(nullable = false)
     private Long amount;
+
+    @Builder.Default
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private PaymentOrderStatus status = PaymentOrderStatus.PENDING;
     @Column(nullable = false)

@@ -24,6 +24,14 @@ spring:
               uri: lb://SERVICE-OFFERING
               predicates:
                 - Path=/api/service-offering/**
+            - id: BOOKING-SERVICE
+              uri: lb://BOOKING-SERVICE
+              predicates:
+                - Path=/api/bookings/**
+            - id: PAYMENT-SERVICE
+              uri: lb://PAYMENT-SERVICE
+              predicates:
+                - Path=/api/payments/**
 logging:
   level:
     org.springframework.cloud.gateway: DEBUG

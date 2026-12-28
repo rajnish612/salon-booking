@@ -1,7 +1,9 @@
 package com.server.payment.service.service;
 
+import com.razorpay.PaymentLink;
 import com.server.payment.service.domain.PaymentMethod;
 import com.server.payment.service.payload.ApiResponse;
+import com.server.payment.service.payload.UserDTO;
 import com.server.payment.service.payload.response.PaymentLinkDTO;
 import com.server.payment.service.payload.response.PaymentDTO;
 
@@ -12,8 +14,8 @@ public interface PaymentService {
 
     ApiResponse<PaymentDTO> getPaymentOrderByPaymentId(String paymentId);
 
-    ApiResponse<PaymentLinkDTO> createRazorPayPaymentLink(Long userId, Long amount, Long orderId);
+    PaymentLink createRazorPayPaymentLink(UserDTO userDTO, Long amount, Long orderId);
 
-    ApiResponse<PaymentLinkDTO> createStripePaymentLink(Long userId, Long amount, Long orderId);
+    void processPayment(String payload, String signature, String eventId);
 
 }

@@ -108,11 +108,15 @@ public class ServiceOfferingImpl implements ServiceOfferingService {
 
     @Override
     public ApiResponse<List<ServiceDTO>> getServiceByIds(Set<Long> ids) {
+        List<ServiceDTO> services = serviceOfferingRepository.findAllById(ids)
+                .stream()
+                .map(this::mapToDTO)
+                .toList();
+        if(services.size() != ids.size()) {
+            throw new ApiException("Some services not found", HttpStatus.NOT_FOUND);
+        }
         return ApiResponse.<List<ServiceDTO>>builder()
-                .data(serviceOfferingRepository.findAllById(ids)
-                        .stream()
-                        .map(this::mapToDTO)
-                        .toList())
+                .data(services)
                 .message("Services fetched successfully")
                 .status(HttpStatus.OK.value())
                 .build();

@@ -11,5 +11,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class PaymentLinkDTO {
     private String payment_link_url;
+    private String payment_link_url_id;
     private String payment_link_type;
 }

@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Configuration;
 public class UserFeignConfig {
 
     @Bean
-    public ErrorDecoder errorDecoder() {
+    public ErrorDecoder userErrorDecoder() {
         return new UserErrorDecoder();
     }
 }

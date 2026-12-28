@@ -13,7 +13,7 @@ import java.util.Set;
 @Builder
 @Getter
 @Setter
-@RequiredArgsConstructor
+@NoArgsConstructor
 @AllArgsConstructor
 public class Booking {
     @Id
@@ -28,7 +28,13 @@ public class Booking {
     private Long customerId;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
+    @ElementCollection
+    @CollectionTable(
+            name = "booking_service_ids",
+            joinColumns = @JoinColumn(name = "booking_id")
+    )
     private Set<Long> serviceIds;
+    @Enumerated(EnumType.STRING)
     private BookingStatus status = BookingStatus.PENDING;
     private int totalServices;
 }

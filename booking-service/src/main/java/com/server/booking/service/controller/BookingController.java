@@ -15,8 +15,8 @@ import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.List;
 
-@RestController
 @RequestMapping("/api/bookings")
+@RestController
 @RequiredArgsConstructor
 public class BookingController {
     private final BookingServiceImpl bookingService;
@@ -44,6 +44,7 @@ public class BookingController {
 
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<BookingDTO>> getBookingById(@PathVariable Long id) {
+        System.out.println("BookingController.getBookingById: id = " + id);
         return ResponseEntity.ok(bookingService.getBookingById(id));
     }
 

@@ -1,6 +1,7 @@
 package com.server.booking.service.service.impl;
 
 import com.server.booking.service.client.SalonClient;
+import com.server.booking.service.client.ServiceOfferingClient;
 import com.server.booking.service.client.UserClient;
 import com.server.booking.service.domain.BookingStatus;
 import com.server.booking.service.entity.Booking;
@@ -27,6 +28,7 @@ public class BookingServiceImpl implements BookingService {
     private final BookingRepository bookingRepository;
     private final UserClient userClient;
     private final SalonClient salonClient;
+    private final ServiceOfferingClient serviceOfferingClient;
 
     @Override
     public ApiResponse<BookingDTO> createBooking(CreateBookingRequestDTO dto, Long salonId, Long customerId) {
@@ -35,6 +37,7 @@ public class BookingServiceImpl implements BookingService {
         }
         userClient.getUserById(customerId); // Validate customer existence
         salonClient.getSalonById(salonId); // Validate salon existence
+        serviceOfferingClient.getServiceByIds(dto.getServiceIds()); // Validate service existence
         validateBooking(salonId, dto.getStartTime(), dto.getEndTime()); // Validate booking
         Booking booking = Booking.builder()
                 .customerId(customerId)
@@ -43,6 +46,8 @@ public class BookingServiceImpl implements BookingService {
                 .endTime(dto.getEndTime())
                 .serviceIds(dto.getServiceIds())
                 .status(BookingStatus.PENDING)
+                .totalServices(dto.getServiceIds()
+                        .size())
                 .build();
 
         Booking savedBooking = bookingRepository.save(booking);
@@ -57,11 +62,15 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public ApiResponse<BookingDTO> updateBooking(UpdateBookingRequestDTO dto, Long bookingId) {
+        serviceOfferingClient.getServiceByIds(dto.getServiceIds()); // Validate service existence
+
         Booking booking = bookingRepository.findById(bookingId)
                 .orElseThrow(() -> new ApiException("Booking not found", HttpStatus.NOT_FOUND));
         booking.setStartTime(dto.getStartTime());
         booking.setEndTime(dto.getEndTime());
         booking.setServiceIds(dto.getServiceIds());
+        booking.setTotalServices(dto.getServiceIds()
+                .size());
 
         Booking updatedBooking = bookingRepository.save(booking);
 
@@ -91,6 +100,7 @@ public class BookingServiceImpl implements BookingService {
         if (customerId == null) {
             throw new ApiException("Customer ID cannot be null", HttpStatus.BAD_REQUEST);
         }
+        userClient.getUserById(customerId); // Validate customer existence
         List<Booking> bookings = bookingRepository.findByCustomerId(customerId);
         List<BookingDTO> bookingDTOs = bookings.stream()
                 .map(this::mapToDTO)
@@ -103,11 +113,12 @@ public class BookingServiceImpl implements BookingService {
     }
 
     @Override
-    public ApiResponse<List<BookingDTO>> getBookingsBySaloonId(Long saloonId) {
-        if (saloonId == null) {
+    public ApiResponse<List<BookingDTO>> getBookingsBySaloonId(Long salonId) {
+        if (salonId == null) {
             throw new ApiException("Customer ID cannot be null", HttpStatus.BAD_REQUEST);
         }
-        List<Booking> bookings = bookingRepository.findBySalonId(saloonId);
+        salonClient.getSalonById(salonId); // Validate salon existence
+        List<Booking> bookings = bookingRepository.findBySalonId(salonId);
         List<BookingDTO> bookingDTOs = bookings.stream()
                 .map(this::mapToDTO)
                 .toList();
@@ -131,6 +142,10 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public ApiResponse<List<BookingDTO>> getBookingsByDate(LocalDate date, Long saloonId) {
+        if (saloonId == null) {
+            throw new ApiException("Salon ID cannot be null", HttpStatus.BAD_REQUEST);
+        }
+        salonClient.getSalonById(saloonId); // Validate salon existence
         List<Booking> bookings = bookingRepository.findBySalonIdAndStartTimeGreaterThanEqualAndStartTimeLessThan(
                 saloonId,
                 date.atStartOfDay(),

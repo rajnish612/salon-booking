@@ -7,10 +7,10 @@ spring:
     url: jdbc:postgresql://localhost:5432/saloon-booking
     username: postgres
     password: user
-    jpa:
-      hibernate:
-        ddl-auto: update
-      show-sql: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
   eureka:
     client:
       serviceUrl:

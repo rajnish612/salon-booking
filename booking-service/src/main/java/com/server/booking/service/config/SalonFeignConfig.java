@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 public class SalonFeignConfig {
 
     @Bean
-    public ErrorDecoder errorDecoder() {
+    public ErrorDecoder salonErrorDecoder() {
         return new SalonErrorDecoder();
     }
 }
