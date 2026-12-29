@@ -1,0 +1,74 @@
+
+services:
+  # Eureka Server
+  - type: web
+    name: saloon-eureka
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: ./eureka-server
+    dockerfilePath: ./Dockerfile
+
+  # User Service
+  - type: web
+    name: saloon-user-service
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: ./user-service
+    dockerfilePath: ./Dockerfile
+
+  # Salon Service
+  - type: web
+    name: saloon-salon-service
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: ./saloon-service
+    dockerfilePath: ./Dockerfile
+
+  # Booking Service
+  - type: web
+    name: saloon-booking-service
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: ./booking-service
+    dockerfilePath: ./Dockerfile
+
+  # Category Service
+  - type: web
+    name: saloon-category-service
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: ./category-service
+    dockerfilePath: ./Dockerfile
+
+  # Service Offering
+  - type: web
+    name: saloon-service-offering
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: ./service-offering
+    dockerfilePath: ./Dockerfile
+
+  # Payment Service
+  - type: web
+    name: saloon-payment-service
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: ./payment-service
+
+    dockerfilePath: ./Dockerfile
+
+  # API Gateway
+  - type: web
+    name: saloon-gateway
+    runtime: docker
+    plan: free
+    region: singapore
+    rootDir: ./gateway
+    dockerfilePath: ./Dockerfile
